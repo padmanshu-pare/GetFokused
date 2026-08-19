@@ -3,9 +3,9 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>lock in.</title>
+<title>GetFokused</title>
 <style>
-  @import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap');
+  @import url('https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;800;900&family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap');
 
   * { box-sizing: border-box; }
   html, body {
@@ -50,13 +50,19 @@
   }
 
   .wordmark {
-    font-family: 'Instrument Serif', serif;
-    font-style: italic;
+    font-family: 'Unbounded', sans-serif;
+    font-weight: 800;
     font-size: 30px;
     text-align: center;
+    text-transform: uppercase;
+    letter-spacing: -0.01em;
+    background: linear-gradient(120deg, #C9BFFF, #8B7FFF 45%, #FF8B5C);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
   }
   .tagline {
-    font-size: 12px; color: #8A81A8; margin-top: 2px; text-align: center; letter-spacing: 0.02em;
+    font-size: 14px; color: #8A81A8; margin-top: 2px; text-align: center; letter-spacing: 0.02em;
   }
 
   .site-badge {
@@ -67,7 +73,7 @@
     border-radius: 999px;
     background: rgba(255,255,255,0.04);
     border: 1px solid rgba(255,255,255,0.09);
-    font-size: 11.5px; color: #8A81A8;
+    font-size: 13.5px; color: #8A81A8;
     letter-spacing: 0.02em;
   }
   .site-badge.show { display: flex; }
@@ -126,19 +132,19 @@
   .orb-time {
     font-family: 'Space Grotesk', sans-serif;
     font-weight: 700;
-    font-size: 54px;
+    font-size: 60px;
     color: #1a1330;
     letter-spacing: -0.02em;
   }
   .orb-label {
-    font-size: 12.5px; font-weight: 700; color: rgba(26,19,48,0.6);
+    font-size: 13.5px; font-weight: 700; color: rgba(26,19,48,0.6);
     text-transform: uppercase; letter-spacing: 0.1em; margin-top: 4px;
     display: flex; align-items: center; gap: 5px;
   }
 
   .phrase {
-    margin-top: 20px; font-size: 13.5px; color: #b3a8d6; text-align: center;
-    min-height: 18px; font-style: italic; font-family: 'Instrument Serif', serif;
+    margin-top: 20px; font-size: 15.5px; color: #b3a8d6; text-align: center;
+    min-height: 18px; font-weight: 700; font-family: 'Unbounded', sans-serif; text-transform: lowercase; letter-spacing: -0.01em;
     animation: fadein .5s ease;
   }
   @keyframes fadein { from { opacity: 0; transform: translateY(4px);} to { opacity: 1; transform: translateY(0);} }
@@ -155,7 +161,7 @@
     background: rgba(255,255,255,0.05);
     border: 1px solid rgba(255,255,255,0.14);
     color: #F5F2FF; border-radius: 999px; padding: 7px 18px;
-    font-size: 12.5px; font-weight: 600;
+    font-size: 14px; font-weight: 600;
     display: none; align-items: center; gap: 6px;
   }
   .end-btn.show { display: flex; }
@@ -166,32 +172,32 @@
     border-radius: 16px; padding: 13px 15px; position: relative; overflow: hidden;
   }
   .stat-card .bar { position: absolute; top: 0; left: 0; width: 3px; height: 100%; opacity: 0.7; }
-  .stat-label { font-size: 10.5px; color: #8A81A8; text-transform: uppercase; letter-spacing: 0.06em; }
-  .stat-value { font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 21px; margin-top: 4px; }
+  .stat-label { font-size: 12px; color: #8A81A8; text-transform: uppercase; letter-spacing: 0.06em; }
+  .stat-value { font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 24px; margin-top: 4px; }
 
   .ratio-box {
     width: 100%; max-width: 380px; margin-top: 16px;
     background: rgba(255,255,255,0.035); border: 1px solid rgba(255,255,255,0.07);
     border-radius: 16px; padding: 14px 16px;
   }
-  .ratio-head { display: flex; justify-content: space-between; font-size: 11.5px; color: #8A81A8; margin-bottom: 8px; }
+  .ratio-head { display: flex; justify-content: space-between; font-size: 13px; color: #8A81A8; margin-bottom: 8px; }
   .ratio-head span:first-child { text-transform: uppercase; letter-spacing: 0.06em; }
   .ratio-head span:last-child { font-weight: 700; color: #F5F2FF; font-family: 'Space Grotesk', sans-serif; }
   .ratio-track { height: 7px; border-radius: 999px; background: rgba(255,255,255,0.08); overflow: hidden; display: flex; }
   .ratio-fill { background: linear-gradient(90deg, #6f5fe0, #C9BFFF); transition: width .6s ease; }
   .ratio-rest { flex: 1; background: linear-gradient(90deg, #FF8B5C40, transparent); }
-  .streak { display: none; align-items: center; gap: 6px; margin-top: 12px; font-size: 12px; color: #8A81A8; }
+  .streak { display: none; align-items: center; gap: 6px; margin-top: 12px; font-size: 13.5px; color: #8A81A8; }
   .streak.show { display: flex; }
   .streak b { color: #F5F2FF; font-weight: 600; }
 
   .section { width: 100%; max-width: 380px; margin-top: 28px; }
-  .section-label { font-size: 11px; color: #8A81A8; margin-bottom: 9px; text-transform: uppercase; letter-spacing: 0.08em; }
+  .section-label { font-size: 12.5px; color: #8A81A8; margin-bottom: 9px; text-transform: uppercase; letter-spacing: 0.08em; }
 
   .sound-row { display: flex; gap: 8px; flex-wrap: wrap; }
   .sound-chip {
-    display: flex; align-items: center; gap: 7px; padding: 7px 13px; border-radius: 999px;
+    display: flex; align-items: center; gap: 7px; padding: 8px 15px; border-radius: 999px;
     border: 1px solid rgba(255,255,255,0.1); background: rgba(255,255,255,0.03);
-    color: #b3a8d6; font-size: 12.5px; font-weight: 600;
+    color: #b3a8d6; font-size: 14px; font-weight: 600;
   }
   .sound-chip.active { border-color: #8B7FFF; background: rgba(139,127,255,0.16); color: #C9BFFF; }
 
@@ -218,17 +224,30 @@
   }
 
   .log-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
-  .clear-btn { background: none; border: none; color: #8A81A8; cursor: pointer; display: flex; align-items: center; gap: 4px; font-size: 11.5px; font-family: 'Inter', sans-serif; }
+  .clear-btn {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.14);
+    color: #d8d0f0; cursor: pointer;
+    display: flex; align-items: center; gap: 6px;
+    font-size: 13.5px; font-weight: 600;
+    font-family: 'Inter', sans-serif;
+    padding: 8px 16px;
+    border-radius: 999px;
+    transition: transform .15s ease, background .2s ease;
+  }
+  .clear-btn:hover { background: rgba(255,255,255,0.09); transform: translateY(-1px); }
+  .clear-btn:active { transform: translateY(0) scale(0.97); }
+  .clear-btn svg { width: 14px; height: 14px; }
   .log-scroll { max-height: 190px; overflow-y: auto; position: relative; padding-left: 14px; }
   .log-scroll::-webkit-scrollbar { width: 5px; }
   .log-scroll::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.15); border-radius: 4px; }
   .log-line { position: absolute; left: 4px; top: 6px; bottom: 6px; width: 1px; background: rgba(255,255,255,0.08); }
   .log-list { display: flex; flex-direction: column; gap: 10px; position: relative; }
-  .log-item { position: relative; display: flex; justify-content: space-between; align-items: center; font-size: 12.5px; }
+  .log-item { position: relative; display: flex; justify-content: space-between; align-items: center; font-size: 14px; }
   .log-dot { position: absolute; left: -14px; width: 7px; height: 7px; border-radius: 50%; }
   .log-type { color: #d8d0f0; }
   .log-dur { color: #b3a8d6; font-family: 'Space Grotesk', sans-serif; }
-  .log-time { color: #655c82; font-size: 11px; }
+  .log-time { color: #655c82; font-size: 12.5px; }
 
   .section.hidden { display: none; }
 
@@ -257,28 +276,28 @@
   }
   @keyframes cardpop { from { opacity: 0; transform: translateY(10px) scale(0.96); } to { opacity: 1; transform: translateY(0) scale(1); } }
 
-  .modal-eyebrow { font-size: 11px; color: #8A81A8; text-transform: uppercase; letter-spacing: 0.08em; text-align: center; }
-  .modal-title { font-family: 'Instrument Serif', serif; font-style: italic; font-size: 26px; text-align: center; margin-top: 4px; }
+  .modal-eyebrow { font-size: 12.5px; color: #8A81A8; text-transform: uppercase; letter-spacing: 0.08em; text-align: center; }
+  .modal-title { font-family: 'Instrument Serif', serif; font-style: italic; font-size: 29px; text-align: center; margin-top: 4px; }
 
   .modal-ring-wrap { display: flex; justify-content: center; margin: 20px 0 6px; }
-  .modal-ratio { font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 40px; text-align: center; }
-  .modal-ratio-label { font-size: 11px; color: #8A81A8; text-align: center; text-transform: uppercase; letter-spacing: 0.08em; margin-top: -4px; }
+  .modal-ratio { font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 46px; text-align: center; }
+  .modal-ratio-label { font-size: 12.5px; color: #8A81A8; text-align: center; text-transform: uppercase; letter-spacing: 0.08em; margin-top: -4px; }
 
-  .modal-grade { text-align: center; font-style: italic; font-family: 'Instrument Serif', serif; font-size: 15px; color: #C9BFFF; margin-top: 10px; }
+  .modal-grade { text-align: center; font-style: italic; font-family: 'Instrument Serif', serif; font-size: 17px; color: #C9BFFF; margin-top: 10px; }
 
   .modal-stats { display: flex; gap: 10px; margin-top: 20px; }
   .modal-stat { flex: 1; background: rgba(255,255,255,0.035); border: 1px solid rgba(255,255,255,0.07); border-radius: 14px; padding: 11px 12px; text-align: center; }
-  .modal-stat-label { font-size: 10px; color: #8A81A8; text-transform: uppercase; letter-spacing: 0.05em; }
-  .modal-stat-value { font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 17px; margin-top: 3px; }
+  .modal-stat-label { font-size: 11.5px; color: #8A81A8; text-transform: uppercase; letter-spacing: 0.05em; }
+  .modal-stat-value { font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 19px; margin-top: 3px; }
 
-  .modal-meta { display: flex; justify-content: space-between; margin-top: 16px; font-size: 12px; color: #8A81A8; }
+  .modal-meta { display: flex; justify-content: space-between; margin-top: 16px; font-size: 13.5px; color: #8A81A8; }
   .modal-meta b { color: #d8d0f0; font-weight: 600; }
 
   .modal-done {
     width: 100%; margin-top: 22px;
     background: linear-gradient(150deg, #9d8fff, #7156e8);
     border: none; border-radius: 999px; color: #fff;
-    font-weight: 700; font-size: 13.5px; padding: 12px;
+    font-weight: 700; font-size: 15px; padding: 13px;
     cursor: pointer; letter-spacing: 0.02em;
   }
   .modal-done:active { transform: scale(0.98); }
@@ -293,12 +312,12 @@
   <div class="aurora aurora-3" id="aurora3"></div>
 
   <div class="content">
-    <div class="wordmark">lock in.</div>
+    <div class="wordmark">GetFokused</div>
     <div class="tagline">track the study. track the scroll.</div>
 
     <div class="site-badge" id="siteBadge">
       <span class="dot"></span>
-      total time on site: <b id="siteTimeVal">00:00:00</b>
+      total time (focus + drift): <b id="siteTimeVal">00:00:00</b>
     </div>
 
     <div class="orb-wrap">
@@ -368,6 +387,44 @@
       </div>
     </div>
   </div>
+
+  <div class="modal-overlay" id="reportModal">
+    <div class="modal-card">
+      <div class="modal-eyebrow">session report</div>
+      <div class="modal-title" id="reportTitle">good session</div>
+
+      <div class="modal-ring-wrap">
+        <div>
+          <div class="modal-ratio" id="reportRatio">0%</div>
+          <div class="modal-ratio-label">lock-in ratio</div>
+        </div>
+      </div>
+      <div class="modal-grade" id="reportGrade">nice work.</div>
+
+      <div class="modal-stats">
+        <div class="modal-stat">
+          <div class="modal-stat-label">focused</div>
+          <div class="modal-stat-value" id="reportFocus" style="color:#8B7FFF">0s</div>
+        </div>
+        <div class="modal-stat">
+          <div class="modal-stat-label">drifted</div>
+          <div class="modal-stat-value" id="reportDrift" style="color:#FF8B5C">0s</div>
+        </div>
+      </div>
+
+      <div class="modal-meta">
+        <span>session length <b id="reportLength">0s</b></span>
+        <span>switches <b id="reportSwitches">0</b></span>
+      </div>
+      <div class="modal-meta">
+        <span>longest lock-in <b id="reportLongest">0s</b></span>
+        <span>total time <b id="reportSite">0s</b></span>
+      </div>
+
+      <button class="modal-done" id="reportDone">done</button>
+    </div>
+  </div>
+
 </div>
 
 <script>
@@ -410,10 +467,10 @@
   let state = {
     mode: "idle", focusSeconds: 0, driftSeconds: 0,
     sessions: [], longestFocus: 0, segmentBase: 0,
-    started: false, totalSiteSeconds: 0,
+    started: false, sessionStart: null,
   };
   let soundId = "off", volume = 0.5;
-  let tickInterval = null, siteInterval = null;
+  let tickInterval = null;
   let audioCtx = null, chain = {};
 
   try {
@@ -424,7 +481,6 @@
       state.sessions = saved.sessions || [];
       state.longestFocus = saved.longestFocus || 0;
       state.started = saved.started || false;
-      state.totalSiteSeconds = saved.totalSiteSeconds || 0;
     }
   } catch (e) {}
 
@@ -433,22 +489,16 @@
       localStorage.setItem("lockin-data", JSON.stringify({
         focusSeconds: state.focusSeconds, driftSeconds: state.driftSeconds,
         sessions: state.sessions, longestFocus: state.longestFocus,
-        started: state.started, totalSiteSeconds: state.totalSiteSeconds,
+        started: state.started,
       }));
     } catch (e) {}
   }
 
-  // total time spent on the site as a whole — starts counting the moment
-  // the very first focus session begins, and keeps running continuously
-  // (independent of focus/drift/idle) for as long as the page stays open.
-  function startSiteTimer() {
-    if (siteInterval) return;
-    document.getElementById("siteBadge").classList.add("show");
-    siteInterval = setInterval(function () {
-      state.totalSiteSeconds++;
-      document.getElementById("siteTimeVal").textContent = fmt(state.totalSiteSeconds);
-      if (state.totalSiteSeconds % 5 === 0) persist();
-    }, 1000);
+  // total time on site = focus time + drift time, from the moment the
+  // very first focus session begins. It's just the two counters added
+  // together, so it always stays in sync with them automatically.
+  function siteSeconds() {
+    return state.focusSeconds + state.driftSeconds;
   }
 
   const orb = document.getElementById("orb");
@@ -514,6 +564,9 @@
         '</div>';
     }).join("");
 
+    document.getElementById("siteBadge").classList.toggle("show", state.started);
+    document.getElementById("siteTimeVal").textContent = fmt(siteSeconds());
+
     aurora2.style.background = "radial-gradient(circle, " + (isDrift ? "#8B7FFF33" : "#FF8B5C22") + ", transparent 70%)";
     aurora3.style.background = "radial-gradient(circle, " + (isDrift ? "#FFC49B22" : "#C9BFFF22") + ", transparent 70%)";
     document.getElementById("aurora1").style.background = "radial-gradient(circle, " + (isDrift ? "#FF8B5C" : "#8B7FFF") + "55, transparent 70%)";
@@ -535,9 +588,9 @@
   }
 
   function switchTo(newMode) {
+    if (state.mode === "idle") state.sessionStart = Date.now();
     if (newMode === "focus" && !state.started) {
       state.started = true;
-      startSiteTimer();
     }
     if (state.mode !== "idle") {
       const currentVal = state.mode === "focus" ? state.focusSeconds : state.driftSeconds;
@@ -565,6 +618,42 @@
     else switchTo("drift");
   });
 
+  const reportModal = document.getElementById("reportModal");
+
+  function gradeFor(ratio) {
+    if (ratio >= 80) return { title: "elite lock-in", line: "certified main character behavior." };
+    if (ratio >= 60) return { title: "solid session", line: "that's a respectable grind, ngl." };
+    if (ratio >= 40) return { title: "mixed bag", line: "half discipline, half chaos. real." };
+    return { title: "rough one", line: "the scroll won this round — get 'em next time." };
+  }
+
+  function showReport() {
+    const start = state.sessionStart || Date.now();
+    const segs = state.sessions.filter(function (s) { return s.endedAt >= start; });
+    const focusTotal = segs.filter(function (s) { return s.type === "focus"; }).reduce(function (a, s) { return a + s.duration; }, 0);
+    const driftTotal = segs.filter(function (s) { return s.type === "drift"; }).reduce(function (a, s) { return a + s.duration; }, 0);
+    const total = focusTotal + driftTotal;
+    const ratio = total > 0 ? Math.round((focusTotal / total) * 100) : 0;
+    const longestInSession = segs.filter(function (s) { return s.type === "focus"; }).reduce(function (m, s) { return Math.max(m, s.duration); }, 0);
+    const grade = gradeFor(ratio);
+
+    document.getElementById("reportTitle").textContent = grade.title;
+    document.getElementById("reportGrade").textContent = grade.line;
+    document.getElementById("reportRatio").textContent = ratio + "%";
+    document.getElementById("reportFocus").textContent = fmtShort(focusTotal);
+    document.getElementById("reportDrift").textContent = fmtShort(driftTotal);
+    document.getElementById("reportLength").textContent = fmtShort(Math.round((Date.now() - start) / 1000));
+    document.getElementById("reportSwitches").textContent = String(segs.length);
+    document.getElementById("reportLongest").textContent = fmtShort(longestInSession);
+    document.getElementById("reportSite").textContent = fmtShort(total);
+
+    reportModal.classList.add("show");
+  }
+
+  document.getElementById("reportDone").addEventListener("click", function () {
+    reportModal.classList.remove("show");
+  });
+
   endBtn.addEventListener("click", function () {
     if (state.mode === "idle") return;
     const currentVal = state.mode === "focus" ? state.focusSeconds : state.driftSeconds;
@@ -578,6 +667,8 @@
     phraseEl.textContent = "tap the blob to lock in";
     persist();
     render();
+    showReport();
+    state.sessionStart = null;
   });
 
   clearBtn.addEventListener("click", function () {
